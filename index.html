@@ -4,289 +4,111 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Academic Deadline Calendar</title>
-    <meta
-      name="description"
-      content="A clean, interactive academic deadline calendar and task tracker for college students built with vanilla HTML5, CSS3, and ES6 JavaScript."
-    />
-    <meta property="og:title" content="Academic Deadline Calendar" />
-    <meta
-      property="og:description"
-      content="Track assignments, exams, practicals, and projects with an interactive monthly calendar and priority countdowns."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Google Font: Inter (Only external font allowed per project requirements) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Custom Stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <!-- Top Application Header -->
     <header class="app-header">
       <div class="header-inner">
         <div class="brand">
-          <span class="brand-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-              <path d="M9 16l2 2 4-4"></path>
-            </svg>
-          </span>
+          <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M9 16l2 2 4-4"></path></svg></span>
           <h1 class="brand-title">Academic Deadline Calendar</h1>
         </div>
-
         <div class="header-actions">
           <span id="today-label" class="today-label"></span>
-          <button type="button" id="jump-to-form-btn" class="btn btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <span>Add Deadline</span>
-          </button>
+          <button type="button" id="jump-to-form-btn" class="btn btn-primary">+ Add Deadline</button>
         </div>
       </div>
     </header>
 
-    <!-- Main Dashboard Container -->
     <main class="container">
-      <!-- Quick Summary Stats Bar -->
-      <section class="stats-grid" aria-label="Deadline summary statistics">
-        <article class="stat-card">
-          <span class="stat-label">Total Deadlines</span>
-          <strong id="stat-total" class="stat-value">0</strong>
-          <span class="stat-note">All tracked items</span>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-label">Pending</span>
-          <strong id="stat-pending" class="stat-value">0</strong>
-          <span class="stat-note">Remaining to submit</span>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-label">Completed</span>
-          <strong id="stat-completed" class="stat-value stat-value-success">0</strong>
-          <span class="stat-note">Finished tasks</span>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-label">Urgent / High Priority</span>
-          <strong id="stat-high" class="stat-value stat-value-danger">0</strong>
-          <span class="stat-note">Active high-priority tasks</span>
-        </article>
+      <section class="stats-grid">
+        <div class="stat-card"><span class="stat-label">Total Deadlines</span><strong id="stat-total" class="stat-value">0</strong><span class="stat-note">All tracked items</span></div>
+        <div class="stat-card"><span class="stat-label">Pending</span><strong id="stat-pending" class="stat-value">0</strong><span class="stat-note">Remaining to submit</span></div>
+        <div class="stat-card"><span class="stat-label">Completed</span><strong id="stat-completed" class="stat-value stat-green">0</strong><span class="stat-note">Finished tasks</span></div>
+        <div class="stat-card"><span class="stat-label">Urgent / High Priority</span><strong id="stat-high" class="stat-value stat-red">0</strong><span class="stat-note">Active high-priority tasks</span></div>
       </section>
 
-      <!-- Two-Column Workspace: Calendar + Form on Left, Tracker List on Right -->
       <div class="workspace-grid">
-        <!-- Left Column: Interactive Monthly Calendar & Add Deadline Form -->
         <div class="left-column">
-          <!-- Monthly Calendar Card -->
-          <section class="card calendar-card" aria-label="Monthly deadline calendar">
-            <div class="card-header calendar-header">
-              <div>
-                <h2 id="calendar-month-year" class="card-title">Month Year</h2>
-                <p class="card-subtitle">Click a date to filter deadlines</p>
-              </div>
+          <section class="card">
+            <div class="card-header">
+              <div><h2 id="calendar-month-year" class="card-title">Month Year</h2><p class="card-subtitle">Click a date to filter deadlines</p></div>
               <div class="calendar-nav">
-                <button type="button" id="today-btn" class="btn btn-secondary btn-sm">
-                  Today
-                </button>
-                <button
-                  type="button"
-                  id="prev-month-btn"
-                  class="btn btn-icon"
-                  aria-label="Previous month"
-                  title="Previous month"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  id="next-month-btn"
-                  class="btn btn-icon"
-                  aria-label="Next month"
-                  title="Next month"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </button>
+                <button type="button" id="today-btn" class="btn btn-secondary btn-sm">Today</button>
+                <button type="button" id="prev-month-btn" class="btn btn-icon">&lsaquo;</button>
+                <button type="button" id="next-month-btn" class="btn btn-icon">&rsaquo;</button>
               </div>
             </div>
-
-            <!-- Weekday Labels -->
-            <div class="calendar-weekdays" role="row">
-              <span>Sun</span>
-              <span>Mon</span>
-              <span>Tue</span>
-              <span>Wed</span>
-              <span>Thu</span>
-              <span>Fri</span>
-              <span>Sat</span>
-            </div>
-
-            <!-- Calendar Dates Grid (Populated dynamically by renderCalendar()) -->
-            <div id="calendar-grid" class="calendar-grid" role="grid" aria-labelledby="calendar-month-year"></div>
-
-            <!-- Priority Dot Legend -->
-            <div class="calendar-legend" aria-label="Calendar priority color key">
-              <span class="legend-item">
-                <span class="priority-dot dot-high" aria-hidden="true"></span>
-                High Priority
-              </span>
-              <span class="legend-item">
-                <span class="priority-dot dot-medium" aria-hidden="true"></span>
-                Medium Priority
-              </span>
-              <span class="legend-item">
-                <span class="priority-dot dot-low" aria-hidden="true"></span>
-                Low Priority
-              </span>
+            <div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+            <div class="calendar-legend">
+              <span class="legend-item"><span class="priority-dot dot-high"></span> High Priority</span>
+              <span class="legend-item"><span class="priority-dot dot-medium"></span> Medium Priority</span>
+              <span class="legend-item"><span class="priority-dot dot-low"></span> Low Priority</span>
             </div>
           </section>
 
-          <!-- Add Deadline Form Card -->
-          <section class="card form-card" aria-labelledby="form-heading">
+          <section class="card">
             <div class="card-header">
-              <div>
-                <h2 id="form-heading" class="card-title">Add New Deadline</h2>
-                <p class="card-subtitle">Schedule an assignment, exam, practical, or project</p>
-              </div>
+              <div><h2 class="card-title">Add New Deadline</h2><p class="card-subtitle">Schedule an assignment, exam, practical, or project</p></div>
             </div>
-
             <form id="deadline-form" class="deadline-form" novalidate>
               <div class="form-group">
                 <label for="title-input" class="form-label">Deadline Title</label>
-                <input
-                  type="text"
-                  id="title-input"
-                  name="title"
-                  class="form-input"
-                  placeholder="e.g., Python Assignment"
-                  maxlength="80"
-                  required
-                />
+                <input type="text" id="title-input" class="form-input" placeholder="e.g., Python Assignment" required />
               </div>
-
               <div class="form-row">
                 <div class="form-group">
                   <label for="subject-input" class="form-label">Subject / Course Code</label>
-                  <input
-                    type="text"
-                    id="subject-input"
-                    name="subject"
-                    class="form-input"
-                    placeholder="e.g., CSE101"
-                    maxlength="24"
-                    required
-                  />
+                  <input type="text" id="subject-input" class="form-input" placeholder="e.g., CSE101" required />
                 </div>
-
                 <div class="form-group">
                   <label for="category-input" class="form-label">Category</label>
-                  <select id="category-input" name="category" class="form-select" required>
-                    <option value="Assignment">Assignment</option>
-                    <option value="Exam">Exam</option>
-                    <option value="Practical">Practical</option>
-                    <option value="Project">Project</option>
-                  </select>
+                  <select id="category-input" class="form-select"><option value="Assignment">Assignment</option><option value="Exam">Exam</option><option value="Practical">Practical</option><option value="Project">Project</option></select>
                 </div>
               </div>
-
               <div class="form-row">
                 <div class="form-group">
                   <label for="due-date-input" class="form-label">Due Date</label>
-                  <input
-                    type="date"
-                    id="due-date-input"
-                    name="dueDate"
-                    class="form-input"
-                    required
-                  />
+                  <input type="date" id="due-date-input" class="form-input" required />
                 </div>
-
                 <div class="form-group">
                   <label for="priority-input" class="form-label">Priority</label>
-                  <select id="priority-input" name="priority" class="form-select" required>
-                    <option value="High">High</option>
-                    <option value="Medium" selected>Medium</option>
-                    <option value="Low">Low</option>
-                  </select>
+                  <select id="priority-input" class="form-select"><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option></select>
                 </div>
               </div>
-
-              <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
-
-              <button type="submit" class="btn btn-primary btn-full">
-                Save Deadline
-              </button>
+              <p id="form-feedback" class="form-feedback"></p>
+              <button type="submit" class="btn btn-primary btn-full">Save Deadline</button>
             </form>
           </section>
         </div>
 
-        <!-- Right Column: Task & Deadline Tracker List -->
-        <section class="card tracker-card" aria-labelledby="tracker-heading">
+        <section class="card tracker-card">
           <div class="card-header tracker-header">
-            <div>
-              <h2 id="tracker-heading" class="card-title">Deadline Tracker</h2>
-              <p id="tracker-subtitle" class="card-subtitle">Sorted chronologically by due date</p>
-            </div>
-
-            <!-- Filter Segmented Buttons -->
-            <div class="filter-bar" role="group" aria-label="Filter deadlines">
+            <div><h2 class="card-title">Deadline Tracker</h2><p id="tracker-subtitle" class="card-subtitle">Sorted chronologically by due date</p></div>
+            <div class="filter-bar">
               <button type="button" class="filter-btn active" data-filter="all">All</button>
               <button type="button" class="filter-btn" data-filter="pending">Pending</button>
               <button type="button" class="filter-btn" data-filter="completed">Completed</button>
               <button type="button" class="filter-btn" data-filter="high">High Priority</button>
             </div>
           </div>
-
-          <!-- Active Selected Date Banner (Hidden unless a calendar day is selected) -->
           <div id="date-filter-banner" class="date-filter-banner" hidden>
             <span id="date-filter-text" class="date-filter-text"></span>
-            <button type="button" id="clear-date-filter-btn" class="btn btn-secondary btn-sm">
-              Show All Dates
-            </button>
+            <button type="button" id="clear-date-filter-btn" class="btn btn-secondary btn-sm">Show All Dates</button>
           </div>
-
-          <!-- Task List Container (Populated dynamically by renderTasks()) -->
-          <ul id="task-list" class="task-list" aria-live="polite"></ul>
-
-          <!-- Empty State (Shown when no deadlines match active filters) -->
+          <ul id="task-list" class="task-list"></ul>
           <div id="empty-state" class="empty-state" hidden>
-            <div class="empty-icon" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </div>
-            <h3 id="empty-title" class="empty-title">No deadlines found</h3>
-            <p id="empty-description" class="empty-description">
-              Try clearing your filters or add a new academic deadline using the form.
-            </p>
-            <button type="button" id="reset-filters-btn" class="btn btn-secondary">
-              Reset Filters
-            </button>
+            <h3 class="empty-title">No deadlines found</h3>
+            <p class="empty-description">Try clearing your filters or add a new deadline.</p>
+            <button type="button" id="reset-filters-btn" class="btn btn-secondary">Reset Filters</button>
           </div>
         </section>
       </div>
     </main>
-
-    <!-- Application Script -->
     <script type="module" src="./script.js"></script>
   </body>
 </html>
